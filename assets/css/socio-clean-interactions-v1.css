@@ -1,0 +1,51 @@
+/* Soci@ · UI repair pass — restrained surfaces, dependable controls, dark brand system. */
+:root{--socio-red:#ff3c00;--socio-black:#050505;--socio-panel:#101113;--socio-text:#f5f4f2;--socio-muted:#b8b9bc}
+/* Auth: solid, quiet backdrop; clear exits; comfortable type and targets. */
+#auth-modal:not([hidden]){display:grid!important;place-items:center!important;overflow:auto!important;padding:max(22px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))!important;background:#050505!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#auth-modal:not([hidden])::before{opacity:.12!important;background-image:radial-gradient(ellipse at 50% 0,rgba(255,60,0,.16),transparent 60%)!important;background-size:100% 100%!important;mask-image:none!important}
+#auth-modal .auth-close-button{position:fixed!important;top:max(14px,env(safe-area-inset-top))!important;right:max(14px,env(safe-area-inset-right))!important;z-index:5005!important;display:grid!important;place-items:center!important;width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;padding:0!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:50%!important;background:#111214!important;color:#f6f4f2!important;cursor:pointer!important}
+#auth-modal .auth-close-button svg{width:20px!important;height:20px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.9!important;stroke-linecap:round!important}
+#auth-modal .auth-close-button:hover{border-color:rgba(255,60,0,.55)!important;color:#ff9678!important}
+#auth-modal .auth-google,#auth-modal .email-submit{min-height:52px!important}
+#auth-modal .email-box input{min-height:50px!important;font-size:16px!important}
+#auth-modal .auth-intro-title,#auth-modal .auth-wordmark-rest{color:#f6f4f2!important;-webkit-text-fill-color:#f6f4f2!important}
+#auth-modal .auth-wordmark-s{color:#ff3c00!important;-webkit-text-fill-color:#ff3c00!important}
+#auth-modal :focus-visible,#wizard :focus-visible{outline:2px solid rgba(255,120,86,.94)!important;outline-offset:3px!important}
+@media(max-width:720px){#auth-modal:not([hidden]){place-items:start center!important;padding:calc(66px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))!important}#auth-modal .auth-card{width:min(100%,520px)!important;max-width:520px!important;max-height:calc(100dvh - 88px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;padding:clamp(18px,5vw,26px)!important;border-radius:19px!important}}
+/* Mobile drawer must scroll; actions should not disappear below the visible viewport. */
+.mobile-rail-open #app-rail{height:100dvh!important;max-height:100dvh!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+.mobile-rail-open #app-rail .mobile-account-actions{display:flex!important;flex:0 0 auto!important;flex-direction:column!important;gap:9px!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding:14px 12px calc(24px + env(safe-area-inset-bottom))!important;visibility:visible!important}
+.mobile-rail-open #app-rail .mobile-account-actions>.mobile-account-action,.mobile-rail-open #app-rail .mobile-account-actions>.share-friend{display:flex!important;flex:0 0 auto!important;min-height:60px!important;width:100%!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+.mobile-rail-open #app-rail .mobile-account-actions>.mobile-account-label{display:block!important;flex:0 0 auto!important}
+.mobile-rail-open #app-rail .mobile-account-actions>.drawer-footer-links{display:block!important;flex:0 0 auto!important}
+#settings-menu #account-pane-settings .account-v27-list{display:grid!important;gap:10px!important}
+#settings-menu #account-pane-settings .account-v27-list>.account-v27-row{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+#settings-menu #account-pane-settings #settings-open-terms{display:flex!important;visibility:visible!important}
+/* User asked for a dark, consistent Soci@ experience; remove every light-theme switch, not language. */
+#theme-toggle,.theme-toggle,#settings-theme-toggle,#settings-menu .theme-toggle,#preferences-controls [for="settings-theme"],#preferences-controls #settings-theme{display:none!important;visibility:hidden!important;pointer-events:none!important}
+/* Connector page: nine black, quiet cards, no duplicate agent/custom catalogs. */
+.connector-workspace{width:100%!important;max-width:1080px!important;margin:0 auto 16px!important;padding:17px!important;border:1px solid rgba(255,255,255,.07)!important;border-radius:19px!important;background:linear-gradient(145deg,#0d0e10,#08090a)!important}
+.connector-workspace-header h2{margin:0!important;color:#f6f4f1!important;font-size:clamp(1.22rem,1.1rem + .5vw,1.5rem)!important}
+.connector-workspace-subtitle{margin:5px 0 13px!important;color:#aeb1b5!important;font-size:.87rem!important;line-height:1.45!important}
+.connector-catalog-search{box-sizing:border-box!important;width:100%!important;min-height:45px!important;margin:0 0 12px!important;padding:10px 13px!important;border:1px solid rgba(255,255,255,.11)!important;border-radius:13px!important;background:#08090a!important;color:#f2f2f2!important;font:inherit!important;font-size:16px!important}
+.connector-catalog-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+.connector-tile{display:grid!important;grid-template-columns:1fr auto!important;gap:9px!important;min-width:0!important;padding:14px!important;border:1px solid rgba(255,255,255,.085)!important;border-radius:16px!important;background:linear-gradient(145deg,#111214,#08090a)!important;color:#f5f4f2!important;box-shadow:none!important}
+.connector-tile-top{grid-column:1/-1!important;display:flex!important;align-items:center!important;justify-content:space-between!important}
+.connector-catalog-icon{display:grid!important;place-items:center!important;width:39px!important;height:39px!important;border-radius:12px!important;border:1px solid rgba(255,255,255,.1)!important;background:#050505!important}
+.connector-catalog-icon img{width:21px!important;height:21px!important;object-fit:contain!important}
+.connector-tile-status{font-size:.68rem!important;color:#a7aaae!important}
+.connector-tile h3,.connector-tile p,.connector-tile .connector-catalog-open{grid-column:1/-1!important}
+.connector-tile h3{margin:0!important;font-size:.98rem!important;line-height:1.25!important}
+.connector-tile p{margin:-4px 0 0!important;color:#b3b5b9!important;font-size:.8rem!important;line-height:1.4!important}
+.connector-tile .connector-catalog-open{justify-self:start!important;min-height:39px!important;padding:0 13px!important;border:1px solid rgba(255,60,0,.32)!important;border-radius:11px!important;background:rgba(255,60,0,.08)!important;color:#ff9678!important;font:inherit!important;font-size:.82rem!important;font-weight:650!important;cursor:pointer!important}
+.connector-tile .connector-catalog-open:hover{background:rgba(255,60,0,.15)!important}
+.connector-tile[hidden]{display:none!important}
+/* Keep requests secondary; notices and community are the focal items under Connect. */
+.request-details{margin-top:12px!important;padding:12px 14px!important;border:1px solid rgba(255,255,255,.075)!important;border-radius:15px!important;background:#0b0c0d!important}
+.request-details>summary{color:#d9d8d6!important;font-weight:650!important;cursor:pointer!important}
+@media(max-width:720px){.connector-workspace{padding:13px!important;border-radius:16px!important}.connector-catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.connector-tile{padding:11px!important;gap:8px!important}.connector-tile .connector-catalog-open{width:100%!important;justify-self:stretch!important}}
+@media(max-width:390px){.connector-catalog-grid{grid-template-columns:1fr!important}}
+/* Registration closers always win over the app's stacked modal layers. */
+.web-service-modal .web-modal-app-header{position:sticky!important;top:0!important;z-index:30!important;pointer-events:none!important}
+.web-service-modal .web-modal-app-header .web-service-modal-close{position:relative!important;z-index:35!important;display:grid!important;visibility:visible!important;pointer-events:auto!important;min-width:46px!important;min-height:46px!important;cursor:pointer!important}
+@media(prefers-reduced-motion:reduce){.connector-tile,.connector-tile .connector-catalog-open{transition:none!important}}
