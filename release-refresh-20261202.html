@@ -1,0 +1,20 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Actualizando Soci@…</title><style>html,body{height:100%;margin:0;background:#050505;color:#f5f4f2;font:500 15px/1.5 Inter,system-ui,sans-serif}main{height:100%;display:grid;place-content:center;text-align:center;padding:24px}span{color:#ff7048}p{color:#b9babd}</style><main><div><span>Soci@</span><p>Actualizando la pantalla principal…</p></div></main><script>
+(async()=>{
+  try{
+    if('caches' in window){
+      const names=await caches.keys();
+      for(const name of names){
+        if(!/^(soci-panel-ui-|sapiens-panel-ui-)/.test(name))continue;
+        const cache=await caches.open(name);
+        await cache.delete(new Request(location.origin+'/'));
+        await cache.delete(new Request(location.origin+'/?'));
+      }
+    }
+    if('serviceWorker' in navigator){
+      const regs=await navigator.serviceWorker.getRegistrations();
+      for(const reg of regs)await reg.unregister();
+    }
+  }catch(_){/* keep the user's account session and local app data intact */}
+  location.replace('/?releasecheck=202612020203#view-ecosystem');
+})();
+</script></html>
