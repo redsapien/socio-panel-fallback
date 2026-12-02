@@ -29,3 +29,7 @@ html body .app>.main>.content #view-ecosystem #ecosystem-track-market-1 .ecosyst
 html body #view-ecosystem .ecosystem-icon img,html body #view-ecosystem .ecosystem-icon svg,html body #view-ecosystem .service-icon-tile img,html body #view-ecosystem .service-icon-tile svg,html body #view-ecosystem .web-capability img,html body #view-ecosystem .web-capability svg,html body .service-modal-kicker img,html body #view-mural .sapien-task-card img{filter:grayscale(.52) saturate(.34) brightness(.90)!important;opacity:.84!important}
 html body #app-rail .nav-icon img,html body .mobile-nav .nav-icon img{filter:grayscale(.28) saturate(.50) brightness(.93)!important;opacity:.9!important}
 @media(max-width:380px){html body .app>.main>.content #view-ecosystem .hero-row>#welcome-business-title{font-size:1rem!important}}
+
+/* Quiet local connector glyphs on the assistant's starting ideas. */
+html body #view-mural .socio-chat-idea-icon{background:rgba(225,219,212,.045)!important;border-color:rgba(225,219,212,.08)!important}
+html body #view-mural .socio-chat-idea-icon img,html body #view-mural .socio-chat-idea-icon svg{filter:grayscale(.48) saturate(.34) brightness(.90)!important;opacity:.88!important}
