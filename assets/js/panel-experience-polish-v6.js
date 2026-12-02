@@ -31,7 +31,7 @@ const notices=document.getElementById('notice-list');if(notices){const clean=()=
  const modules=[
   {id:'view-ecosystem',name:{es:'Mi negocio',en:'My business',pt:'Meu negócio'}},
   {id:'view-agents',name:{es:'Agentes y conectores',en:'Agents and connections',pt:'Agentes e conexões'}},
-  {id:'view-news',name:{es:'Info y más',en:'Info and more',pt:'Info e mais'}}
+  {id:'view-news',name:{es:'Conectar',en:'Connect',pt:'Conectar'}}
  ];
  const lang=()=>{const l=(document.documentElement.lang||'es').slice(0,2).toLowerCase();return ['en','pt'].includes(l)?l:'es'};
  const copy={

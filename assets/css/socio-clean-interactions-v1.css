@@ -40,6 +40,17 @@
 .connector-tile .connector-catalog-open{justify-self:start!important;min-height:39px!important;padding:0 13px!important;border:1px solid rgba(255,60,0,.32)!important;border-radius:11px!important;background:rgba(255,60,0,.08)!important;color:#ff9678!important;font:inherit!important;font-size:.82rem!important;font-weight:650!important;cursor:pointer!important}
 .connector-tile .connector-catalog-open:hover{background:rgba(255,60,0,.15)!important}
 .connector-tile[hidden]{display:none!important}
+/* News modal cards use readable brand icons and links, not browser-default purple. */
+.socio-news-body .sapien-news-section>.info-section-head{display:none!important}
+.socio-news-body .sapien-news-link{display:grid!important;grid-template-columns:40px minmax(0,1fr) 18px!important;align-items:center!important;gap:11px!important;padding:13px!important;border:1px solid rgba(255,255,255,.085)!important;text-decoration:none!important;color:#f2f1ef!important}
+.socio-news-body .sapien-news-link:visited,.socio-news-body .sapien-news-link:hover,.socio-news-body .sapien-news-link:focus{color:#f2f1ef!important;text-decoration:none!important}
+.socio-news-body .sapien-news-link strong{color:#f3f2f0!important;font-size:.9rem!important;line-height:1.35!important}
+.socio-news-body .sapien-news-link small{display:block!important;margin-top:4px!important;color:#afb2b6!important;font-size:.75rem!important;line-height:1.4!important}
+.socio-news-body .sapien-news-link>b{color:#ff896a!important}
+.socio-news-body .sapien-news-icon{display:grid!important;place-items:center!important;width:38px!important;height:38px!important;border:1px solid rgba(255,60,0,.22)!important;border-radius:12px!important;background:rgba(255,60,0,.07)!important;color:#ff7858!important}
+.socio-news-body .sapien-news-icon svg{width:21px!important;height:21px!important;fill:none!important;stroke:#ff7858!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.socio-news-body .sapien-news-icon svg path,.socio-news-body .sapien-news-icon svg circle{fill:none!important;stroke:#ff7858!important}
+.socio-news-body .sapien-news-footnote{margin:12px 0 0!important;color:#aeb0b3!important;font-size:.75rem!important;line-height:1.45!important}
 /* Keep requests secondary; notices and community are the focal items under Connect. */
 .request-details{margin-top:12px!important;padding:12px 14px!important;border:1px solid rgba(255,255,255,.075)!important;border-radius:15px!important;background:#0b0c0d!important}
 .request-details>summary{color:#d9d8d6!important;font-weight:650!important;cursor:pointer!important}
