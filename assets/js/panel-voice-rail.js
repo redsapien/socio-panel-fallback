@@ -1,0 +1,24 @@
+(()=>{'use strict';
+const form=document.getElementById('support-chat-form');
+const rail=document.querySelector('#view-mural .sapien-ai-quick-prompts');
+if(!form||!rail)return;
+let live=form.querySelector('.sapien-voice-live');
+const sync=()=>{
+ if(!live)live=form.querySelector('.sapien-voice-live');
+ if(!live)return;
+ if(live.parentElement!==rail)rail.append(live);
+ const listening=form.classList.contains('is-voice-listening');
+ const activity=form.classList.contains('has-voice-activity');
+ rail.classList.toggle('is-voice-listening',listening);
+ rail.classList.toggle('has-voice-activity',listening&&activity);
+ const label=activity?'Voz detectada; transcribiendo':'Escuchando voz';
+ if(live.getAttribute('aria-label')!==label)live.setAttribute('aria-label',label);
+};
+new MutationObserver(sync).observe(form,{attributes:true,attributeFilter:['class'],childList:true,subtree:true});
+const liveObserver=new MutationObserver(sync);
+const existing=form.querySelector('.sapien-voice-live');
+if(existing)liveObserver.observe(existing,{attributes:true,childList:true,subtree:true});
+form.addEventListener('click',event=>{if(event.target.closest('.sapien-chat-voice'))setTimeout(sync,0)},true);
+window.addEventListener('pageshow',sync,{passive:true});
+sync();
+})();
