@@ -1,6 +1,7 @@
 (()=>{'use strict';
 const byId=id=>document.getElementById(id);
 const shortBrand=value=>String(value||'').trim().split(/\s+/).filter(Boolean).slice(0,2).join(' ');
+const setWelcomeQuestion=(node,value)=>{if(!node)return;const link=node.querySelector('#welcome-action-link');const target=link||node;if(target.textContent!==value)target.textContent=value};
 const refreshIdentity=()=>{
  const context=window.__SOCI_CONTEXT__||{};
  const accountName=String(byId('account-profile-name')?.textContent||'').trim();
@@ -8,7 +9,7 @@ const refreshIdentity=()=>{
  const brand=shortBrand(context.businessName||byId('settings-business')?.value||'');
  const greeting=byId('welcome-title'),question=byId('welcome-business-title'),tagline=document.querySelector('#view-ecosystem>.sapien-brand-tagline');
  if(greeting&&first){const value='Hola, '+first+'.';if(greeting.textContent!==value)greeting.textContent=value}
- if(question&&brand){const value='¿Qué creamos hoy para '+brand+'?';if(question.textContent!==value)question.textContent=value}
+ if(question&&brand){const value='¿Qué creamos hoy para '+brand+'?';setWelcomeQuestion(question,value)}
  if(tagline&&tagline.textContent!=='Nosotros hacemos todo y lo dejamos en automático.')tagline.textContent='Nosotros hacemos todo y lo dejamos en automático.';
  const welcome=byId('socio-chat-greeting');if(welcome){let lockup=welcome.querySelector('.socio-chat-lockup');if(!lockup){lockup=document.createElement('em');lockup.className='socio-chat-lockup';lockup.setAttribute('aria-hidden','true');const img=document.createElement('img');img.src='/assets/brand/socio-s-v8.svg';img.alt='';const ia=document.createElement('small');ia.textContent='IA';lockup.append(img,ia);welcome.insertBefore(lockup,welcome.firstChild)}else{const ia=lockup.querySelector('small');if(ia&&ia.textContent!=='IA')ia.textContent='IA'}
   const strong=welcome.querySelector('strong'),copy=welcome.querySelector('span');if(strong&&first){const value='Hola, '+first+'. ¿Cómo está?';if(strong.textContent!==value)strong.textContent=value}if(copy&&brand){const value='IA para '+brand+'. ¿Qué avanzamos hoy?';if(copy.textContent!==value)copy.textContent=value}
