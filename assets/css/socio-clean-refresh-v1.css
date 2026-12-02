@@ -29,3 +29,13 @@
 #view-mural .sapien-ai-compose button,#view-mural .sapien-ai-compose label{min-width:44px!important;min-height:44px!important}
 @media(max-width:720px){#view-ecosystem>.hero-row{padding:17px!important;border-radius:18px!important}#view-ecosystem .ecosystem-card{min-height:210px!important;padding:18px!important}.sectors{grid-template-columns:1fr!important;gap:10px!important}.sector{min-height:112px!important;padding:16px!important}.sector-copy b{font-size:1.02rem!important}.sector-copy small{font-size:.9rem!important}#view-ecosystem .ecosystem-group-head{margin-top:20px!important}}
 @media(prefers-reduced-motion:reduce){.sector,.ecosystem-card{transition:none!important;scroll-behavior:auto!important}}
+/* Subtle Radar accent appears only while real, unread account notices exist. */
+#app-rail .rail-avatar-slot{position:relative!important}
+#app-rail .rail-avatar-slot.has-radar-pending::after{content:"";position:absolute;right:3px;bottom:3px;z-index:4;width:16px;height:16px;border:1px solid rgba(255,255,255,.7);border-radius:50%;background:radial-gradient(circle at center,#fff 0 1px,#ff3c00 2px 4px,transparent 5px),conic-gradient(from 35deg,rgba(255,60,0,.08),rgba(255,60,0,.95),rgba(255,60,0,.08));box-shadow:0 0 0 2px rgba(5,5,5,.84),0 0 12px rgba(255,60,0,.42);animation:rs-radar-sweep 4s linear infinite}
+#app-rail .rail-avatar-slot.has-radar-pending::before{content:"";position:absolute;right:4px;bottom:4px;z-index:3;width:14px;height:14px;border:1px solid rgba(255,115,78,.8);border-radius:50%;pointer-events:none;box-shadow:0 0 0 4px rgba(255,60,0,.13),0 0 0 7px rgba(255,60,0,.07)}
+@keyframes rs-radar-sweep{to{filter:hue-rotate(18deg);transform:rotate(360deg)}}
+#view-news .sapien-news-section{padding:18px!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:20px!important;background:radial-gradient(ellipse at 100% 0,rgba(255,60,0,.07),transparent 48%),linear-gradient(145deg,#111214,#090a0b)!important}
+#view-news .sapien-news-section .sapien-news-link{min-height:78px!important;border-radius:15px!important;background:rgba(255,255,255,.035)!important}
+#view-news .sapien-news-section .sapien-news-link:hover{border-color:rgba(255,60,0,.35)!important}
+#view-news .sapien-news-section .sapien-news-icon{color:#ff7858!important}
+@media(prefers-reduced-motion:reduce){#app-rail .rail-avatar-slot.has-radar-pending::after{animation:none!important}}
