@@ -1,0 +1,15 @@
+(()=>{'use strict';
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const section=document.querySelector('#view-ecosystem .ecosystem-group:first-child');
+const track=section&&section.querySelector('.marketplace-grid');
+if(!track||track.dataset.showcaseBound)return;track.dataset.showcaseBound='true';
+let timer=0,raf=0,canceled=false,started=false;
+const active=()=>{const v=document.getElementById('view-ecosystem');return v&&v.classList.contains('active')&&!document.hidden};
+const cancel=()=>{canceled=true;if(timer)clearTimeout(timer);if(raf)cancelAnimationFrame(raf);timer=0;raf=0};
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const schedule=()=>{if(reduce||canceled||started||timer||!active())return;timer=setTimeout(animate,9000)};
+const animate=()=>{timer=0;if(canceled||started||!active())return;const card=track.querySelector('.ecosystem-card');if(!card)return;const styles=getComputedStyle(track);const gap=parseFloat(styles.columnGap||styles.gap)||14;const distance=card.getBoundingClientRect().width+gap;const max=Math.max(0,track.scrollWidth-track.clientWidth);if(max<32||distance<32)return;const from=track.scrollLeft;const to=Math.min(max,from+distance);if(to-from<24)return;started=true;const start=performance.now(),duration=4600;const forward=now=>{if(canceled||!active()){started=false;raf=0;return}const p=Math.min(1,(now-start)/duration);track.scrollLeft=from+(to-from)*ease(p);if(p<1)raf=requestAnimationFrame(forward);else{raf=0;const pause=setTimeout(()=>{if(canceled||!active()){started=false;return}const backStart=performance.now(),backDuration=4200;const back=now2=>{if(canceled||!active()){started=false;raf=0;return}const q=Math.min(1,(now2-backStart)/backDuration);track.scrollLeft=to+(from-to)*ease(q);if(q<1)raf=requestAnimationFrame(back);else{track.scrollLeft=from;raf=0;started=false;schedule()}};raf=requestAnimationFrame(back)},700);timer=pause}};raf=requestAnimationFrame(forward)};
+['pointerdown','touchstart','wheel','keydown'].forEach(type=>track.addEventListener(type,cancel,{passive:true}));
+const sync=()=>{if(active())schedule();else if(timer){clearTimeout(timer);timer=0}};
+new MutationObserver(sync).observe(document.getElementById('view-ecosystem'),{attributes:true,attributeFilter:['class']});document.addEventListener('visibilitychange',sync);window.addEventListener('hashchange',()=>setTimeout(sync,100));window.addEventListener('resize',sync,{passive:true});document.querySelectorAll('.nav [data-view],.mobile-nav [data-view]').forEach(x=>x.addEventListener('click',()=>setTimeout(sync,100)));schedule();
+})();

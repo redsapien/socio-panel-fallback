@@ -1,0 +1,17 @@
+(()=>{'use strict';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Agent return: consistent neutral arrow and a single explicit route to Mi negocio.
+const back=document.getElementById('agents-return');
+if(back){back.innerHTML='<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"></path><path d="M8 12h11"></path></svg>';back.setAttribute('aria-label','Volver al menú');back.title='Volver al menú'}
+// Normalize notification stack: one readable top card, physical-like backs, dismiss by swipe or X.
+const deck=document.getElementById('notice-demo-stack');
+if(deck){let cards=Array.from(deck.querySelectorAll('.notice-demo'));let active=0;let start=null;const layout=()=>{cards=Array.from(deck.querySelectorAll('.notice-demo'));if(active>=cards.length)active=Math.max(0,cards.length-1);deck.dataset.cards=String(cards.length);cards.forEach((card,i)=>{const isTop=i===active;card.classList.toggle('is-stacked',!isTop);card.setAttribute('aria-hidden',isTop?'false':'true');card.style.setProperty('z-index',String(cards.length-i));card.style.setProperty('--card-depth',String(i-active));card.style.setProperty('pointer-events',isTop?'auto':'none');card.style.setProperty('transform',isTop?'translate3d(0,0,0) rotate(0deg)':`translate3d(0,${Math.min(i-active,2)*5}px,0) rotate(${Math.min(i-active,2)*.7}deg)`)});deck.style.setProperty('--notice-count',String(cards.length));deck.style.setProperty('height',cards.length?'104px':'0px');const section=deck.closest('.notification-section');if(section){const count=section.querySelector('.info-count');if(count)count.textContent=cards.length?`${cards.length} ejemplos`:''}};
+const removeTop=direction=>{const card=cards[active];if(!card)return;card.classList.add('notice-dismissing');card.style.setProperty('--dismiss-x',`${direction*130}vw`);card.style.setProperty('--dismiss-rot',`${direction*16}deg`);card.setAttribute('aria-hidden','true');setTimeout(()=>{card.remove();cards=Array.from(deck.querySelectorAll('.notice-demo'));active=0;layout()},reduce?0:260)};
+deck.addEventListener('click',e=>{const btn=e.target.closest('.notice-dismiss');if(!btn)return;e.preventDefault();e.stopImmediatePropagation();removeTop(1)},true);
+deck.addEventListener('pointerdown',e=>{const card=e.target.closest('.notice-demo');if(!card||card!==cards[active]||e.target.closest('.notice-dismiss'))return;start={x:e.clientX,y:e.clientY,id:e.pointerId,card};try{deck.setPointerCapture(e.pointerId)}catch(_){}},{passive:true});
+deck.addEventListener('pointerup',e=>{if(!start)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25)removeTop(dx<0?-1:1);start=null},{passive:true});deck.addEventListener('pointercancel',()=>start=null,{passive:true});
+layout()}
+// Single directional scroll cue is managed by panel-polish-v90.js.
+// Make the music visuals intentional while keeping all playback/search clearly disabled until connected.
+const music=document.querySelector('#view-news .music-player');if(music){const search=music.querySelector('.music-search-row button');if(search){search.textContent='';search.setAttribute('aria-label','Buscar música · próximamente')}const wave=music.querySelector('.audio-wave');if(wave)wave.setAttribute('aria-label','Visualizador de audio · inactivo')}
+})();

@@ -1,0 +1,1 @@
+(()=>{const reset=()=>document.querySelectorAll('#view-ecosystem .ecosystem-track').forEach(t=>{t.scrollLeft=0});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',reset,{once:true});else reset();window.addEventListener('pageshow',e=>{if(e.persisted)reset()})})();
