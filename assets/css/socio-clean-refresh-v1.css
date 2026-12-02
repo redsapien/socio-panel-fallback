@@ -1,0 +1,31 @@
+/* Soci@ clean refresh · 2026-12-02. Keep the current registration modal; refine hierarchy and touch targets. */
+:root{--rs-clean-red:#ff3c00;--rs-clean-ink:#050505;--rs-clean-panel:#111214;--rs-clean-muted:#b5b8bd}
+#view-ecosystem>.hero-row{box-sizing:border-box;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:7px!important;margin:0 0 10px!important;padding:18px 20px!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:20px!important;background:radial-gradient(ellipse at 100% 0,rgba(255,60,0,.12),transparent 58%),linear-gradient(145deg,#111214,#08090a)!important}
+#view-ecosystem #welcome-title{margin:0!important;font-size:clamp(1.05rem,1rem + .3vw,1.22rem)!important;line-height:1.3!important;color:rgba(245,245,245,.7)!important}
+#view-ecosystem #welcome-business-title{max-width:28ch!important;margin:0!important;font-size:clamp(1.6rem,1.3rem + 1.2vw,2.25rem)!important;line-height:1.14!important;letter-spacing:-.035em!important;color:#faf9f7!important;overflow-wrap:anywhere!important}
+#view-ecosystem>.sapien-brand-tagline{max-width:62ch!important;margin:4px 0 21px 2px!important;padding-left:13px!important;border-left:2px solid rgba(255,60,0,.78)!important;color:#c4c5c7!important;font-size:clamp(.96rem,.91rem + .18vw,1.06rem)!important;line-height:1.5!important}
+#view-ecosystem .ecosystem-group-head h2{font-size:clamp(1.16rem,1.08rem + .3vw,1.35rem)!important;letter-spacing:-.02em!important}
+#view-ecosystem .ecosystem-card{min-height:195px!important;padding:19px!important;border-radius:19px!important}
+#view-ecosystem .ecosystem-card h3{font-size:clamp(1.04rem,.99rem + .24vw,1.2rem)!important;line-height:1.28!important}
+#view-ecosystem .ecosystem-card>p{font-size:clamp(.9rem,.86rem + .14vw,.98rem)!important;line-height:1.48!important;color:#c7c9cc!important}
+#view-ecosystem .ecosystem-icon{width:40px!important;height:40px!important;border-radius:13px!important}
+#view-ecosystem .ecosystem-icon img{width:24px!important;height:24px!important}
+#view-ecosystem .ecosystem-card[data-offer="integrations"]{min-height:195px!important;border-style:dashed!important;border-color:rgba(255,60,0,.3)!important;background:radial-gradient(ellipse at 100% 0,rgba(255,60,0,.1),transparent 58%),linear-gradient(145deg,#111214,#090a0b)!important}
+#view-ecosystem .ecosystem-card[data-offer="integrations"] .ecosystem-icon{display:grid!important;place-items:center!important;color:#ff7048!important;font-size:1.5rem!important}
+#view-ecosystem .ecosystem-card[data-offer="integrations"] .ecosystem-tool-slot-row{gap:7px!important}
+#view-ecosystem .ecosystem-card[data-offer="integrations"] .ecosystem-tool-slot{width:33px!important;height:33px!important;border-color:rgba(255,60,0,.24)!important;color:#ff7048!important;font-size:1.12rem!important}
+.sectors{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;max-width:900px!important;margin-inline:auto!important}
+.sector{box-sizing:border-box!important;min-height:128px!important;align-items:flex-start!important;gap:13px!important;padding:18px!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:19px!important;background:linear-gradient(145deg,#141517,#090a0b)!important;transition:transform .22s ease,border-color .22s ease,background .22s ease!important}
+.sector:hover,.sector:focus-visible{transform:translateY(-2px)!important;border-color:rgba(255,60,0,.55)!important;background:radial-gradient(ellipse at 100% 0,rgba(255,60,0,.12),transparent 62%),#111214!important}
+.sector.selected{border-color:rgba(255,60,0,.78)!important;box-shadow:0 0 0 1px rgba(255,60,0,.16),0 12px 32px rgba(0,0,0,.22)!important}
+.sector-icon{width:42px!important;height:42px!important;flex:0 0 42px!important;border-radius:14px!important}
+.sector-copy{display:flex!important;flex-direction:column!important;gap:5px!important;min-width:0!important}
+.sector-copy b{font-size:1rem!important;line-height:1.3!important;color:#f6f4f1!important}
+.sector-copy small{font-size:.87rem!important;line-height:1.45!important;color:#c4c6c8!important}
+.sector-copy .sector-reference{margin-top:2px!important;color:#ff9a7c!important;font-size:.72rem!important;line-height:1.35!important}
+#other-sector-panel{margin-top:12px!important;padding:14px!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:15px!important;background:#0e0f10!important}
+#view-mural .sapien-ai-heading h3{font-size:clamp(1.14rem,1.06rem + .3vw,1.3rem)!important}
+#view-mural .sapien-ai-message{font-size:clamp(.94rem,.9rem + .12vw,1rem)!important;line-height:1.58!important}
+#view-mural .sapien-ai-compose button,#view-mural .sapien-ai-compose label{min-width:44px!important;min-height:44px!important}
+@media(max-width:720px){#view-ecosystem>.hero-row{padding:17px!important;border-radius:18px!important}#view-ecosystem .ecosystem-card{min-height:210px!important;padding:18px!important}.sectors{grid-template-columns:1fr!important;gap:10px!important}.sector{min-height:112px!important;padding:16px!important}.sector-copy b{font-size:1.02rem!important}.sector-copy small{font-size:.9rem!important}#view-ecosystem .ecosystem-group-head{margin-top:20px!important}}
+@media(prefers-reduced-motion:reduce){.sector,.ecosystem-card{transition:none!important;scroll-behavior:auto!important}}
