@@ -60,3 +60,9 @@
 .web-service-modal .web-modal-app-header{position:sticky!important;top:0!important;z-index:30!important;pointer-events:none!important}
 .web-service-modal .web-modal-app-header .web-service-modal-close{position:relative!important;z-index:35!important;display:grid!important;visibility:visible!important;pointer-events:auto!important;min-width:46px!important;min-height:46px!important;cursor:pointer!important}
 @media(prefers-reduced-motion:reduce){.connector-tile,.connector-tile .connector-catalog-open{transition:none!important}}
+/* A warm, profile-aware greeting that sits above the chat suggestions without enclosing them in another card. */
+.socio-chat-greeting{display:flex!important;flex-direction:column!important;align-items:center!important;gap:7px!important;width:min(100%,720px)!important;margin:clamp(6px,2vh,18px) auto 12px!important;padding:0 14px!important;text-align:center!important;color:#f4f2ef!important}
+.socio-chat-greeting[hidden]{display:none!important}.sapien-ai-chat-window>#socio-chat-greeting:not([hidden]){display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:6!important;flex:0 0 auto!important}
+.socio-chat-greeting strong{font-size:clamp(1.18rem,1rem + .7vw,1.55rem)!important;font-weight:650!important;letter-spacing:-.025em!important;line-height:1.25!important;color:#f7f5f2!important}
+.socio-chat-greeting span{max-width:54ch!important;color:#babbbd!important;font-size:clamp(.88rem,.82rem + .2vw,.98rem)!important;line-height:1.55!important}
+@media(max-width:720px){.socio-chat-greeting{margin:4px auto 10px!important;padding:0 8px!important}.socio-chat-greeting strong{font-size:1.15rem!important}.socio-chat-greeting span{font-size:.88rem!important}}
