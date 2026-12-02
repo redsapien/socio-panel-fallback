@@ -1,0 +1,12 @@
+(()=>{'use strict';
+ const apply=()=>{
+  const title=document.querySelector('#ecosystem-track-market-1 .ecosystem-card[data-offer="web_basic"] h3');if(title&&title.textContent.trim()!=='Sitio web')title.textContent='Sitio web';
+  const google=document.querySelector('#ecosystem-track-market-1 .ecosystem-card[data-offer="google_profile"]');if(google){const h=google.querySelector(':scope>h3');if(h&&h.textContent.trim()!=='Google My Business')h.textContent='Google My Business';const p=google.querySelector(':scope>p');if(p&&p.textContent.trim()!=='Perfil de Empresa en Google · búsquedas locales y reseñas.')p.textContent='Perfil de Empresa en Google · búsquedas locales y reseñas.';google.setAttribute('aria-label','Google My Business. Perfil de Empresa en Google · búsquedas locales y reseñas. Ver detalles del servicio.');}
+  const more=document.querySelector('#ecosystem-track-market-1 .ecosystem-card[data-offer="integrations"]');if(more){const h=more.querySelector(':scope>h3');if(h&&h.textContent.trim()!=='Más soluciones')h.textContent='Más soluciones';const p=more.querySelector(':scope>p');if(p&&p.textContent.trim()!=='Estamos preparando nuevas herramientas para su negocio.')p.textContent='Estamos preparando nuevas herramientas para su negocio.';}
+  const promise=document.querySelector('#view-ecosystem>.sapien-brand-tagline');if(promise){const copy='Nosotr@s creamos su espacio y automatizamos lo que usted apruebe.';if(promise.textContent.trim()!==copy)promise.textContent=copy;promise.style.setProperty('display','block','important')}
+  document.querySelectorAll('#app-rail [data-view="news"],.mobile-nav [data-view="news"]').forEach(a=>{const label=a.querySelector('.nav-label,.mobile-nav-label');if(label&&label.textContent.trim()!=='Conectar')label.textContent='Conectar';a.setAttribute('aria-label','Conectar');a.title='Conectar'});
+  const h=document.querySelector('#view-news>.hero-row h2');if(h&&h.textContent.trim()!=='Conectar')h.textContent='Conectar';
+ };
+ let queued=false;const schedule=()=>{if(queued)return;queued=true;queueMicrotask(()=>{queued=false;apply()})};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{apply();new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,characterData:true})},{once:true});else{apply();new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,characterData:true})}
+})();
