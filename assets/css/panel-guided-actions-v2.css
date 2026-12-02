@@ -1,0 +1,175 @@
+/* Sapien mobile-first simplification and real guided actions · 2026-11-28 */
+:root{--sp-ink:#f4f2ef;--sp-muted:#a8a9aa;--sp-panel:#151719;--sp-panel-2:#1b1d20;--sp-line:rgba(235,234,229,.10);--sp-coral:#D3746E;--sp-focus:#EEACA7}
+html body{font-size:16px;line-height:1.48;text-rendering:optimizeLegibility}
+html body button,html body input,html body textarea,html body select{font:inherit}
+html body :where(button,a,input,textarea,select,[tabindex]):focus-visible{outline:2px solid var(--sp-focus);outline-offset:3px}
+/* Clearer navigation and account actions for one-handed use. */
+html body #app-rail .nav [data-view],html body .mobile-nav [data-view],html body #app-rail button,html body #settings-menu .account-v27-row{min-height:48px}
+html body #app-rail .nav [data-view]{font-size:15px}
+html body #settings-menu .account-v27-row b{font-size:15px}
+html body #settings-menu .account-v27-row small,html body #settings-menu .account-v27-intro{font-size:14px;line-height:1.45}
+/* Short, plain-language onboarding with generously sized business-type cards. */
+html body #wizard .wizard-card{width:min(100%,600px);max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));border:1px solid var(--sp-line);border-radius:24px;box-shadow:0 28px 90px rgba(0,0,0,.42)}
+html body #wizard .wizard-inner{padding:clamp(20px,4vw,34px)}
+html body #wizard .step h2{font-size:clamp(25px,6vw,34px);line-height:1.14;letter-spacing:-.035em;margin:4px 0 20px}
+html body #wizard .field-label,html body #wizard .sector-intro{font-size:16px;line-height:1.45}
+html body #wizard #business-name{min-height:56px;font-size:18px;border-radius:15px;padding-inline:16px}
+html body #wizard .sectors{display:grid;grid-template-columns:1fr;gap:10px}
+html body #wizard .sector{display:grid;grid-template-columns:48px minmax(0,1fr) 18px;align-items:center;gap:14px;min-height:78px;padding:13px 15px;border-radius:17px;text-align:left}
+html body #wizard .sector-icon{width:44px;height:44px;border-radius:14px}
+html body #wizard .sector-copy b{font-size:16px;line-height:1.3}
+html body #wizard .sector-copy small{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:#b7b5b2}
+html body #wizard .wizard-nav{gap:10px;padding:14px clamp(20px,4vw,34px) max(18px,env(safe-area-inset-bottom))}
+html body #wizard .wizard-nav button{min-height:50px;border-radius:14px;font-size:16px}
+/* Login: one clear column, readable fields, calm mobile sheet. */
+html body #auth-modal{box-sizing:border-box;padding:max(12px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom))}
+html body #auth-modal .auth-card{box-sizing:border-box;width:min(100%,470px);padding:clamp(22px,5vw,38px);border-radius:24px}
+html body #auth-modal .auth-card h2{font-size:clamp(25px,5vw,32px);line-height:1.16;letter-spacing:-.03em}
+html body #auth-modal .auth-card p{font-size:15px;line-height:1.5}
+html body #auth-modal .auth-card label{font-size:15px;font-weight:650}
+html body #auth-modal .auth-card input{min-height:52px;font-size:16px;border-radius:13px;padding:12px 14px}
+html body #auth-modal .auth-google,html body #auth-modal .email-submit,html body #auth-modal .auth-switch-link button,html body #auth-modal .auth-forgot{min-height:48px;font-size:15px}
+/* Reduce repeated visual noise in the service catalogue without hiding prices or terms. */
+html body #view-ecosystem .sapien-brand-tagline{font-size:15px;line-height:1.45}
+html body #view-ecosystem .ecosystem-group-head h2{font-size:clamp(20px,3vw,25px);letter-spacing:-.025em}
+html body #view-ecosystem .ecosystem-card{border-radius:20px}
+html body #view-ecosystem .ecosystem-card p{font-size:15px;line-height:1.45}
+html body #view-ecosystem .ecosystem-card .ecosystem-price{font-size:18px}
+/* Real guided actions: less card noise, clear verb, readable on phones. */
+html body #view-mural .assistant-suggestions[hidden]{display:none!important}
+html body #sapien-guided-actions{box-sizing:border-box;width:min(100%,900px);margin:6px auto 14px;padding:0 clamp(12px,3vw,28px);color:var(--sp-ink)}
+html body .sp-actions-heading{margin:0 0 12px}
+html body .sp-actions-eyebrow{display:block;margin-bottom:5px;color:#CE9590;font-size:11px;font-weight:750;letter-spacing:.12em}
+html body .sp-actions-heading h3{margin:0;font-size:19px;line-height:1.25;letter-spacing:-.02em}
+html body .sp-actions-heading p{max-width:66ch;margin:5px 0 0;color:var(--sp-muted);font-size:14px;line-height:1.45}
+html body .sp-actions-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+html body .sp-actions-grid>button{display:grid;grid-template-columns:42px minmax(0,1fr) 15px;align-items:center;gap:11px;min-width:0;min-height:74px;padding:12px 13px;border:1px solid var(--sp-line);border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.02));color:var(--sp-ink);text-align:left;cursor:pointer;touch-action:manipulation;transition:border-color .16s ease,background-color .16s ease,transform .16s ease}
+html body .sp-actions-grid>button:hover{border-color:rgba(255, 60, 0,.42);background:rgba(255, 60, 0,.07)}
+html body .sp-actions-grid>button:active{transform:scale(.99)}
+html body .sp-actions-grid>button>svg{display:grid;width:40px;height:40px;padding:10px;border:1px solid rgba(255, 60, 0,.18);border-radius:13px;background:rgba(255, 60, 0,.08);stroke:#D69C97;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+html body .sp-actions-grid>button b{display:block;font-size:15px;line-height:1.3;font-weight:700}
+html body .sp-actions-grid>button small{display:block;margin-top:3px;color:var(--sp-muted);font-size:13px;line-height:1.35}
+html body .sp-action-arrow{justify-self:end;color:#c4aaa1;font-size:23px;line-height:1}
+html body .sp-action-list-wrap{margin-top:15px}
+html body .sp-action-feedback{min-height:0;margin:8px 0 0;color:#9dcab4;font-size:14px;line-height:1.4}html body .sp-action-feedback:empty{display:none}html body .sp-action-list-wrap h4{margin:0 0 8px;font-size:15px;font-weight:700}
+html body .sp-action-list{display:grid;gap:8px}
+html body #view-mural .assistant-suggestions.sapien-ai-quick-prompts[hidden]{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;overflow:hidden!important}html body .sp-action-empty{margin:0;padding:12px 14px;border:1px dashed rgba(235,234,229,.14);border-radius:14px;color:var(--sp-muted);font-size:14px;line-height:1.45}
+html body .sp-action-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;border:1px solid var(--sp-line);border-radius:15px;background:rgba(255,255,255,.025)}
+html body .sp-action-item-copy{min-width:0}
+html body .sp-action-item-type{display:block;margin-bottom:2px;color:#C99390;font-size:11px;font-weight:700;letter-spacing:.04em}
+html body .sp-action-item-copy strong{display:block;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+html body .sp-action-item-copy p{margin:4px 0 0;color:#c3c4c2;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
+html body .sp-action-item-copy time{display:block;margin-top:5px;color:var(--sp-muted);font-size:12px}
+html body .sp-action-item-buttons{display:flex;flex:0 0 auto;gap:7px}
+html body .sp-action-item-buttons button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:42px;min-height:42px;padding:6px 9px;border:1px solid var(--sp-line);border-radius:12px;background:rgba(255,255,255,.04);color:var(--sp-ink);font-size:13px;cursor:pointer}
+html body .sp-action-item-buttons .sp-action-delete{font-size:22px;color:#d2a69b}
+html body .sp-action-item-buttons button:disabled{opacity:.55;cursor:wait}
+/* Compact, scrollable action dialog; safe-area padding works with mobile keyboards. */
+html body .sp-action-backdrop:not([hidden]){position:fixed;inset:0;z-index:15000;display:grid;place-items:center;box-sizing:border-box;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:rgba(5,7,8,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overscroll-behavior:contain}
+html body .sp-action-backdrop[hidden]{display:none!important}
+html body .sp-action-card{box-sizing:border-box;width:min(100%,510px);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);overflow:auto;padding:clamp(18px,4vw,27px);border:1px solid var(--sp-dialog-border,rgba(229,231,229,.12));border-radius:22px;background:linear-gradient(155deg,#202326,#131517 80%);color:#f4f2ef;box-shadow:0 26px 80px rgba(0,0,0,.45);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html body .sp-action-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+html body .sp-action-kicker{color:#C99390;font-size:11px;font-weight:750;letter-spacing:.12em}
+html body .sp-action-close{width:44px;height:44px;border:1px solid var(--sp-line);border-radius:50%;background:rgba(255,255,255,.035);color:inherit;font-size:25px;line-height:1;cursor:pointer}
+html body .sp-action-card h2{margin:0 0 18px;font-size:clamp(23px,5vw,29px);line-height:1.2;letter-spacing:-.03em}
+html body .sp-action-card label{display:block;margin:13px 0 6px;font-size:14px;font-weight:700}
+html body .sp-action-card input,html body .sp-action-card textarea{display:block;box-sizing:border-box;width:100%;min-height:50px;padding:12px 14px;border:1px solid rgba(235,234,229,.15);border-radius:13px;background:#101214;color:#f4f2ef;font-size:16px;line-height:1.45}
+html body .sp-action-card textarea{min-height:106px;resize:vertical}
+html body .sp-action-card input::placeholder,html body .sp-action-card textarea::placeholder{color:#818486}
+html body .sp-action-truth{margin:13px 0 0;padding:10px 12px;border-left:3px solid #B77570;border-radius:0 10px 10px 0;background:rgba(255, 60, 0,.06);color:#c8c6c2;font-size:13px;line-height:1.45}
+html body .sp-action-error{margin:10px 0 0;color:#F0B9B5;font-size:14px;line-height:1.4}
+html body .sp-action-buttons{display:grid;grid-template-columns:1fr 1.3fr;gap:9px;margin-top:17px}
+html body .sp-action-buttons button{min-height:50px;border:1px solid var(--sp-line);border-radius:14px;font-size:15px;font-weight:700;cursor:pointer}
+html body .sp-action-cancel{background:rgba(255,255,255,.04);color:#f4f2ef}
+html body .sp-action-save{border-color:rgba(255, 60, 0,.5);background:linear-gradient(135deg,#C16660,#A8534D);color:#fff}
+html body .sp-action-save:disabled{opacity:.65;cursor:wait}
+html[data-theme="light"] body #sapien-guided-actions,html[data-theme="light"] body .sp-action-item,html[data-theme="light"] body .sp-action-card{color:#24292b}
+html[data-theme="light"] body .sp-actions-grid>button,html[data-theme="light"] body .sp-action-item{background:#fff;border-color:rgba(54,65,67,.14)}
+html[data-theme="light"] body .sp-actions-grid>button small,html[data-theme="light"] body .sp-actions-heading p,html[data-theme="light"] body .sp-action-item-copy p{color:#5d696b}
+html[data-theme="light"] body .sp-action-card{background:linear-gradient(155deg,#fff,#f2f5f4)}
+html[data-theme="light"] body .sp-action-card input,html[data-theme="light"] body .sp-action-card textarea{background:#fff;color:#22292a;border-color:rgba(54,65,67,.18)}
+html[data-theme="light"] body .sp-action-cancel{color:#262b2c;background:#f3f5f5}
+@media(max-width:760px){html body #wizard .wizard-card{width:100%;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 14px);border-radius:22px}html body #auth-modal .auth-intro{display:none!important}html body #auth-modal .auth-card{width:100%;max-width:460px;margin:auto}html body #view-mural #sapien-guided-actions{margin-top:4px;padding-inline:14px}html body .sp-actions-grid{grid-template-columns:1fr;gap:8px}html body .sp-actions-grid>button{min-height:66px;padding:10px 12px}html body .sp-action-item{align-items:flex-start}html body .sp-action-item-buttons{flex-direction:column}html body .sp-action-backdrop:not([hidden]){place-items:end center}html body .sp-action-card{width:100%;max-width:none;max-height:calc(100dvh - env(safe-area-inset-top) - 8px);border-radius:22px 22px 0 0;padding:20px max(18px,env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}html body .sp-action-card input,html body .sp-action-card textarea{font-size:16px}}
+@media(max-width:760px) and (max-height:560px){html body .sp-action-backdrop:not([hidden]){place-items:center}html body .sp-action-card{max-height:calc(100dvh - 20px);border-radius:18px}}
+@media(prefers-reduced-motion:reduce){html body .sp-actions-grid>button{transition:none!important}}
+
+/* Keep the first greeting visible above the action cards; let conversation take the space once it begins. */
+html body #view-mural.active .support-chat-log:has(.chat-empty-state){flex:0 1 21vh!important;min-height:clamp(132px,19vh,180px)!important;max-height:230px!important;padding:12px!important}
+html body #view-mural:has(#sapien-guided-actions.is-composing) .support-chat-log{flex:1 1 auto!important;max-height:none!important}
+/* First-contact chat and action starters · 2026-11-29 */
+html body #view-mural .sapien-chat-preview{min-width:0!important}
+html body #sapien-guided-actions{box-sizing:border-box;width:min(100%,900px);margin:4px auto 12px;padding:0 clamp(12px,3vw,28px);color:var(--sp-ink,#f4f2ef)}
+html body .sp-actions-start{display:grid;gap:12px;transition:opacity .16s ease,transform .16s ease}
+html body .sp-actions-heading{margin:0}
+html body .sp-actions-eyebrow{display:block;margin-bottom:4px;color:#C99390;font-size:11px;font-weight:750;letter-spacing:.11em}
+html body .sp-actions-heading h3{margin:0;font-size:clamp(19px,2vw,23px);line-height:1.22;letter-spacing:-.025em;font-weight:680}
+html body .sp-actions-heading p{max-width:66ch;margin:5px 0 0;color:var(--sp-muted,#a8a9aa);font-size:14px;line-height:1.5}
+html body .sp-actions-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:stretch}
+html body .sp-actions-grid>.sp-primary-action{display:grid;grid-template-columns:40px minmax(0,1fr) 13px;align-items:center;gap:10px;min-width:0;min-height:72px;padding:11px 12px;border:1px solid rgba(235,234,229,.10);border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.02));color:#f4f2ef;text-align:left;cursor:pointer;touch-action:manipulation;transition:border-color .16s ease,background .16s ease,transform .16s ease}
+html body .sp-actions-grid>.sp-primary-action:hover{border-color:rgba(255, 60, 0,.38);background:rgba(255, 60, 0,.065)}
+html body .sp-actions-grid>.sp-primary-action:active{transform:scale(.99)}
+html body .sp-actions-grid>.sp-primary-action>svg,html body .sp-action-more-list>button>svg{display:block;box-sizing:border-box;width:38px;height:38px;padding:9px;border:1px solid rgba(255, 60, 0,.18);border-radius:12px;background:rgba(255, 60, 0,.075);fill:none;stroke:#D69C97;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+html body .sp-actions-grid>.sp-primary-action b,html body .sp-action-more-list b{display:block;font-size:15px;line-height:1.28;font-weight:720;overflow-wrap:anywhere}
+html body .sp-actions-grid>.sp-primary-action small,html body .sp-action-more-list small{display:block;margin-top:3px;color:#afb2b2;font-size:13px;line-height:1.38}
+html body .sp-action-arrow{justify-self:end;color:#c9a89d;font-size:21px;line-height:1}
+html body .sp-action-more{align-self:stretch;min-width:0;border:1px solid rgba(235,234,229,.10);border-radius:15px;background:rgba(255,255,255,.025);color:#f4f2ef}
+html body .sp-action-more>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;box-sizing:border-box;min-height:72px;padding:12px 15px;font-size:15px;font-weight:680;cursor:pointer;list-style:none;touch-action:manipulation}
+html body .sp-action-more>summary::-webkit-details-marker{display:none}
+html body .sp-action-more>summary span{color:#CB9D9A;font-size:20px}
+html body .sp-action-more-list{display:grid;gap:7px;padding:0 9px 9px}
+html body .sp-action-more-list>button{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:9px;min-width:0;min-height:58px;padding:9px;border:1px solid rgba(235,234,229,.08);border-radius:12px;background:rgba(255,255,255,.025);color:#f4f2ef;text-align:left;cursor:pointer}
+html body .sp-action-more-list>button>svg{width:32px;height:32px;padding:7px;border-radius:10px}
+html body .sp-action-more-list b{font-size:14px}
+html body .sp-action-more-list small{font-size:12px}
+html body #sapien-guided-actions.is-composing .sp-actions-start,html body #sapien-guided-actions.is-composing .sp-action-list-wrap{display:none!important}
+html body .sp-action-feedback{min-height:0;margin:8px 0 0;color:#9dcab4;font-size:14px;line-height:1.4}
+html body .sp-action-feedback:empty,html body .sp-action-feedback[hidden]{display:none!important}
+html body .sp-action-list-wrap{margin-top:13px}
+html body .sp-action-list-wrap h4{margin:0 0 8px;font-size:15px;font-weight:720}
+html body .sp-action-list{display:grid;gap:8px}
+html body .sp-action-empty{margin:0;padding:12px 14px;border:1px dashed rgba(235,234,229,.14);border-radius:14px;color:var(--sp-muted,#a8a9aa);font-size:14px;line-height:1.45}
+html body .sp-action-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;border:1px solid rgba(235,234,229,.10);border-radius:15px;background:rgba(255,255,255,.025)}
+html body .sp-action-item-copy{min-width:0}
+html body .sp-action-item-type{display:block;margin-bottom:2px;color:#C99390;font-size:11px;font-weight:720;letter-spacing:.04em}
+html body .sp-action-item-copy strong{display:block;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+html body .sp-action-item-copy p{margin:4px 0 0;color:#c3c4c2;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
+html body .sp-action-item-copy time{display:block;margin-top:5px;color:var(--sp-muted,#a8a9aa);font-size:12px}
+html body .sp-action-item-buttons{display:flex;flex:0 0 auto;gap:7px}
+html body .sp-action-item-buttons button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:42px;min-height:42px;padding:6px 9px;border:1px solid rgba(235,234,229,.10);border-radius:12px;background:rgba(255,255,255,.04);color:#f4f2ef;font-size:13px;cursor:pointer}
+html body .sp-action-item-buttons .sp-action-delete{font-size:22px;color:#d2a69b}
+html body .sp-action-item-buttons button:disabled{opacity:.55;cursor:wait}
+/* Research modal: the user explicitly opens search links; results are not represented as an automated audit. */
+html body .sp-research-card{width:min(100%,540px)}
+html body .sp-research-intro h2{margin:0 0 6px;font-size:clamp(23px,5vw,29px);line-height:1.2;letter-spacing:-.03em}
+html body .sp-research-intro p{margin:0 0 12px;color:#c8c6c2;font-size:14px;line-height:1.5}
+html body .sp-profile-business{margin:8px 0 3px;padding:11px 13px;border:1px solid rgba(235,234,229,.12);border-radius:12px;background:rgba(255,255,255,.035);color:#f3efeb;font-size:15px;font-weight:650;overflow-wrap:anywhere}
+html body .sp-research-card label{display:block;margin:13px 0 6px;font-size:14px;font-weight:700}
+html body .sp-research-card input{display:block;box-sizing:border-box;width:100%;min-height:50px;padding:12px 14px;border:1px solid rgba(235,234,229,.15);border-radius:13px;background:#101214;color:#f4f2ef;font-size:16px;line-height:1.4}
+html body .sp-research-card input::placeholder{color:#818486}
+html body .sp-research-results{display:grid;gap:8px;margin-top:17px}
+html body .sp-research-results[hidden]{display:none!important}
+html body .sp-research-results h3{margin:0 0 2px;font-size:16px}
+html body .sp-research-link{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 13px;border:1px solid rgba(235,234,229,.12);border-radius:13px;background:rgba(255,255,255,.035);color:#f3efeb;text-decoration:none;font-size:15px;font-weight:650}
+html body .sp-research-link:hover{border-color:rgba(255, 60, 0,.36);background:rgba(255, 60, 0,.07)}
+html body .sp-research-link span:last-child{color:#D49A95;font-size:17px}
+html body .sp-research-note{margin:1px 0 0;color:#aeb0af;font-size:13px;line-height:1.4}
+html body .sp-research-change{justify-self:start;min-height:42px;padding:7px 4px;border:0;background:none;color:#D49A95;font-size:14px;font-weight:680;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+html body .sp-research-card .sp-action-truth{margin-top:13px}
+html[data-theme="light"] body #sapien-guided-actions,html[data-theme="light"] body .sp-action-item{color:#24292b}
+html[data-theme="light"] body .sp-actions-grid>.sp-primary-action,html[data-theme="light"] body .sp-action-more,html[data-theme="light"] body .sp-action-more-list>button,html[data-theme="light"] body .sp-action-item{background:#fff;border-color:rgba(54,65,67,.14);color:#24292b}
+html[data-theme="light"] body .sp-actions-grid>.sp-primary-action small,html[data-theme="light"] body .sp-action-more-list small,html[data-theme="light"] body .sp-actions-heading p,html[data-theme="light"] body .sp-action-item-copy p,html[data-theme="light"] body .sp-research-intro p{color:#5d696b}
+html[data-theme="light"] body .sp-action-more-list>button,html[data-theme="light"] body .sp-research-link{color:#24292b;background:#fff}
+html[data-theme="light"] body .sp-profile-business{background:#fff;color:#24292b}
+html[data-theme="light"] body .sp-research-card input{background:#fff;color:#22292a;border-color:rgba(54,65,67,.18)}
+html body #view-mural .sapien-ai-disclaimer{display:block!important;max-width:68ch!important;margin:8px auto!important;padding-inline:12px!important;color:#a7aaa9!important;font-size:13px!important;line-height:1.45!important;text-align:center!important}
+/* Web and Google service modals: readable offer terms and no horizontal spill on narrow devices. */
+html body #web-service-modal .web-service-modal-card.web-service-modal-fullscreen,html body #google-seo-modal .google-service-modal-card.web-service-modal-fullscreen{box-sizing:border-box!important;max-width:960px!important;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px)!important;min-width:0!important;overflow:hidden!important}
+html body #web-service-modal .web-service-assurances,html body #google-seo-modal .web-service-assurances{grid-template-columns:repeat(2,minmax(0,1fr))!important;min-width:0!important}
+html body #web-service-modal .web-assurance-card,html body #google-seo-modal .web-assurance-card{box-sizing:border-box!important;min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important;align-items:flex-start!important}
+html body #web-service-modal .web-assurance-card strong,html body #web-service-modal .web-assurance-card small,html body #google-seo-modal .web-assurance-card strong,html body #google-seo-modal .web-assurance-card small{min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important}
+html body #web-service-modal .web-modal-footer-price,html body #google-seo-modal .web-modal-footer-price{min-width:0!important;flex:1 1 125px!important}
+html body #web-service-modal .web-modal-app-footer,html body #google-seo-modal .web-modal-app-footer{box-sizing:border-box!important;min-width:0!important;max-width:100%!important;flex-wrap:wrap!important;gap:8px!important}
+html body #web-service-modal .web-modal-order,html body #google-seo-modal .web-modal-order{flex:0 1 auto!important;max-width:100%!important;white-space:normal!important}
+@media(max-width:760px){html body #view-mural #sapien-guided-actions{margin-top:4px;padding-inline:14px}html body .sp-actions-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}html body .sp-actions-grid>.sp-primary-action{grid-template-columns:34px minmax(0,1fr) 12px;gap:8px;min-height:68px;padding:9px}html body .sp-actions-grid>.sp-primary-action>svg{width:34px;height:34px;padding:8px}html body .sp-actions-grid>.sp-primary-action b{font-size:14px}html body .sp-actions-grid>.sp-primary-action small{font-size:12px}html body .sp-action-more>summary{min-height:68px;padding:9px 12px;font-size:14px}html body .sp-action-backdrop:not([hidden]){place-items:end center}html body .sp-action-card{width:100%;max-width:none;max-height:calc(100dvh - env(safe-area-inset-top) - 8px);border-radius:22px 22px 0 0;padding:20px max(18px,env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}html body .sp-action-card input,html body .sp-action-card textarea,html body .sp-research-card input{font-size:16px}html body #web-service-modal .web-service-modal-card.web-service-modal-fullscreen,html body #google-seo-modal .google-service-modal-card.web-service-modal-fullscreen{width:100%!important;height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px)!important;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px)!important;border-radius:19px!important}html body #web-service-modal .web-modal-app-scroll,html body #google-seo-modal .google-service-modal-scroll{min-width:0!important;width:100%!important;overflow-x:hidden!important}html body #web-service-modal .web-case-gallery,html body #google-seo-modal .google-profile-gallery{box-sizing:border-box!important;min-width:0!important;width:100%!important;max-width:100%!important}html body #web-service-modal .web-case-track,html body #google-seo-modal .google-profile-gallery-track{min-width:0!important;max-width:100%!important;overscroll-behavior-x:contain!important}html body #web-service-modal .web-service-assurances,html body #google-seo-modal .web-service-assurances{grid-template-columns:minmax(0,1fr)!important}html body #web-service-modal .web-assurance-card,html body #google-seo-modal .web-assurance-card{min-height:0!important;padding:10px 12px!important}html body #web-service-modal .web-modal-app-footer,html body #google-seo-modal .web-modal-app-footer{align-items:center!important;gap:8px!important;padding-left:max(12px,env(safe-area-inset-left))!important;padding-right:max(12px,env(safe-area-inset-right))!important}html body #web-service-modal .web-modal-footer-price>strong,html body #google-seo-modal .web-modal-footer-price>strong{font-size:clamp(17px,5vw,21px)!important}html body #web-service-modal .web-modal-footer-price>small,html body #google-seo-modal .web-modal-footer-price>small{font-size:12px!important}html body #web-service-modal .web-modal-order,html body #google-seo-modal .web-modal-order{min-width:118px!important;max-width:48%!important;min-height:46px!important;font-size:14px!important}}
+@media(max-width:460px){html body .sp-actions-grid{grid-template-columns:minmax(0,1fr)}html body .sp-actions-grid>.sp-primary-action{min-height:62px}html body .sp-action-more>summary{min-height:58px}html body #web-service-modal .web-modal-footer-price{flex-basis:115px!important}html body #web-service-modal .web-modal-order,html body #google-seo-modal .web-modal-order{min-width:108px!important;max-width:46%!important}html body #view-mural .sapien-ai-disclaimer{font-size:12px!important}}
+@media(prefers-reduced-motion:reduce){html body .sp-actions-start,html body .sp-actions-grid>.sp-primary-action{transition:none!important}}
